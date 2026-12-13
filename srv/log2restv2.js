@@ -70,8 +70,12 @@ module.exports = class AuditLog2RESTv2 extends AuditLogService {
       data.client_secret = uaa.clientsecret;
     }
     const encodedParams = new URLSearchParams(data).toString();
+    // the body carries the client secret, so only a masked copy may end up in errors and logs
+    const loggableParams = new URLSearchParams(
+      data.client_secret ? { ...data, client_secret: "***" } : data
+    ).toString();
     try {
-      const { access_token, expires_in } = await _post(url, encodedParams, options);
+      const { access_token, expires_in } = await _post(url, encodedParams, options, loggableParams);
       tokens.set(tenant, access_token);
       // remove token from cache 60 seconds before it expires
       setTimeout(() => tokens.delete(tenant), (expires_in - 60) * 1000);
@@ -159,7 +163,7 @@ const PATHS = {
 
 const https = require("https");
 
-async function _post(url, data, options) {
+async function _post(url, data, options, loggableData = data) {
   options.method ??= "POST";
   return new Promise((resolve, reject) => {
     const req = https.request(url, options, (res) => {
@@ -174,19 +178,14 @@ async function _post(url, data, options) {
             body && typeof body === "object" && !Array.isArray(body)
               ? Object.values(body).join(" - ")
               : "";
-          LOG._trace && LOG.trace(`Request body of failed audit-log: `, data);
+          LOG._trace && LOG.trace(`Request body of failed audit-log: `, loggableData);
           const err = new Error(
             `Request failed with${message ? `: ${statusCode} - ${message}` : ` status ${statusCode}`}`
           );
-          err.request = {
-            method: options.method,
-            url,
-            headers: options.headers,
-            body: data
-          };
-          if (err.request.headers.authorization)
-            err.request.headers.authorization =
-              err.request.headers.authorization.split(" ")[0] + " ***";
+          const headers = { ...options.headers };
+          if (headers.authorization)
+            headers.authorization = headers.authorization.split(" ")[0] + " ***";
+          err.request = { method: options.method, url, headers, body: loggableData };
           err.response = { statusCode, headers: res.headers, body };
           reject(err);
         } else {
