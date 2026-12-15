@@ -13,6 +13,9 @@ jobs:
     name: Check Changelog Action
     runs-on: ubuntu-latest
     steps:
-      - uses: tarides/changelog-check-action@8f47e0becbfa549e4c82a3f562aa6f90d2c2ee8c # v4
+      # Commit [1] on top of v4 (no new release yet). Needed to pin action/checkout [2] (new policy).
+      # [1]: https://github.com/tarides/changelog-check-action/tree/3a9f4922fcc11321bc08b8643b5d1f89698dfa6e
+      # [2]: https://github.com/tarides/changelog-check-action/commit/717a9d8e079d93de8f701d207a22c9e0ccc48256
+      - uses: tarides/changelog-check-action@3a9f4922fcc11321bc08b8643b5d1f89698dfa6e
         with:
           changelog: CHANGELOG.md
