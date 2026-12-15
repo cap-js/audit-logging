@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
+## [Unreleased]
+
+### Security
+
+- CI: Update changelog voter action to pin `actions/checkout` by SHA (new policy, all actions must be pinned by SHA).
+
 ## Version 1.3.0 - 2026-09-10
 
 ### Removed
