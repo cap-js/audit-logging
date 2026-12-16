@@ -9,6 +9,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 ### Changed
 
 - CI: Use GitHub OIDC instead of username/password authentication for Cloud Foundry integration tests.
+### Security
+
+- CI: Referencing the `integration-tests` action from the same repo via `$/` now.
+  See [GitHub documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#example-using-an-action-in-the-same-repository-as-the-workflow-at-the-running-commit-recommended).
 
 ## Version 1.3.0 - 2026-09-10
 

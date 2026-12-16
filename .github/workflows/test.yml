@@ -61,7 +61,7 @@ jobs:
         als-plan: [standard, oauth2, premium, ng]
     steps:
       - name: Run integration tests
-        uses: cap-js/audit-logging/.github/actions/integration-tests@main
+        uses: $/.github/actions/integration-tests
         with:
           CF_API: ${{ vars.CF_API }}
           CF_USER_ORIGIN: ${{ vars.CF_USER_ORIGIN }}
