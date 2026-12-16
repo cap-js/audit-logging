@@ -4,12 +4,11 @@ All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
-## [Unreleased]
+## Version 1.3.1 - tbd
 
-### Security
+### Fixed
 
-- CI: Referencing the `integration-tests` action from the same repo via `$/` now.
-  See [GitHub documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#example-using-an-action-in-the-same-repository-as-the-workflow-at-the-running-commit-recommended).
+- Credentials of the OAuth2 token request (client secret) are no longer included in errors and logs of `audit-log-to-restv2` if the token request fails
 
 ## Version 1.3.0 - 2026-09-10
 
