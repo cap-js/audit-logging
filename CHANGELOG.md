@@ -6,13 +6,15 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
 ## [Unreleased]
 
-### Changed
-
-- CI: Use GitHub OIDC instead of username/password authentication for Cloud Foundry integration tests.
 ### Security
 
-- CI: Referencing the `integration-tests` action from the same repo via `$/` now.
-  See [GitHub documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#example-using-an-action-in-the-same-repository-as-the-workflow-at-the-running-commit-recommended).
+- CI: Use GitHub OIDC instead of username/password authentication for Cloud Foundry integration tests.
+
+## Version 1.3.1 - 2026-12-16
+
+### Fixed
+
+- Credentials of the OAuth2 token request (client secret) are no longer included in errors and logs of `audit-log-to-restv2` if the token request fails
 
 ## Version 1.3.0 - 2026-09-10
 
