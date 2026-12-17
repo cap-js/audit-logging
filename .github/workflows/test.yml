@@ -59,7 +59,9 @@ jobs:
       matrix:
         node-version: [24.x, 22.x]
         cds-version: [latest, 9]
-        als-plan: [standard, oauth2, premium, ng]
+        # TODO: enable all plans again once we have the required instances in our space
+        #als-plan: [standard, oauth2, premium, ng]
+        als-plan: [standard, oauth2]
     steps:
       - name: Run integration tests
         uses: $/.github/actions/integration-tests
