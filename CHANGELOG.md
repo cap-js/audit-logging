@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
+## [Unreleased]
+
+### Security
+
+- CI: Use GitHub OIDC instead of username/password authentication for Cloud Foundry integration tests.
+
+## Version 1.3.1 - 2026-12-16
+
+### Fixed
+
+- Credentials of the OAuth2 token request (client secret) are no longer included in errors and logs of `audit-log-to-restv2` if the token request fails
+
 ## Version 1.3.0 - 2026-09-10
 
 ### Removed

@@ -1,0 +1,24 @@
+{
+  "dependencies": {
+    "@cap-js/audit-logging": "*"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "*"
+  },
+  "cds": {
+    "requires": {
+      "audit-log": {
+        "kind": "audit-log-to-restv2",
+        "credentials": {
+          "url": "https://auditlog.example.invalid/premium",
+          "uaa": {
+            "url": "https://uaa.example.invalid",
+            "tenantid": "provider-tenant",
+            "clientid": "test-client-id",
+            "clientsecret": "FAKE_CLIENT_SECRET_4711"
+          }
+        }
+      }
+    }
+  }
+}
