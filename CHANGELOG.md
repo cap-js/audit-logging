@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Data subject lookup for multiple `DataSubjectDetails` or `Other` rows in one request no longer reuses the ID of the first row's data subject for rows that belong to different data subjects
+
 ### Security
 
 - CI: Use GitHub OIDC instead of username/password authentication for Cloud Foundry integration tests.
