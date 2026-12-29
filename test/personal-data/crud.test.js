@@ -305,6 +305,52 @@ describe("personal data audit logging in CRUD", () => {
       });
     });
 
+    test("read all CustomerPostalAddress of different Customers", async () => {
+      const { data: other } = await POST(
+        "/crud-1/Customers",
+        { addresses: [{ street: "other street" }] },
+        { auth: ALICE }
+      );
+      _logs = [];
+
+      const { data } = await GET("/crud-1/CustomerPostalAddress", { auth: ALICE });
+
+      const customers = new Set(data.value.map((address) => address.customer_ID));
+      expect(customers).toEqual(new Set([CUSTOMER_ID, other.ID]));
+      expect(_logs.length).toBe(data.value.length);
+      for (const address of data.value) {
+        expect(_logs).toContainMatchObject({
+          object: { type: "CRUD_1.CustomerPostalAddress", id: { ID: address.ID } },
+          data_subject: { ...DATA_SUBJECT, id: { ID: address.customer_ID } }
+        });
+      }
+    });
+
+    test("read different Customers expanding addresses", async () => {
+      const { data: other } = await POST(
+        "/crud-1/Customers",
+        { addresses: [{ street: "other street" }, { street: "another street" }] },
+        { auth: ALICE }
+      );
+      _logs = [];
+      _logger._resetLogs();
+
+      await GET("/crud-1/Customers?$expand=addresses", { auth: ALICE });
+
+      const addressLogs = _logs.filter((l) => l.object.type === "CRUD_1.CustomerPostalAddress");
+      const ids = addressLogs.map((l) => l.data_subject.id.ID).sort();
+      expect(ids).toEqual([CUSTOMER_ID, CUSTOMER_ID, other.ID, other.ID].sort());
+
+      // check only one select per customer used to look up data subject
+      const selects = _logger._logs.debug.filter(
+        (l) =>
+          typeof l === "string" &&
+          l.match(/^SELECT/) &&
+          l.match(/SELECT [Customers.]*ID FROM CRUD_1_Customers/)
+      );
+      expect(selects.length).toBe(2);
+    });
+
     test("read all CustomerPostalAddress expanding Customer", async () => {
       const response = await GET("/crud-1/CustomerPostalAddress?$expand=customer", { auth: ALICE });
 
